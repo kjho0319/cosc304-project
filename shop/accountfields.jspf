@@ -1,0 +1,61 @@
+<%!
+// Shared by register.jsp and account.jsp (Lab 10).
+// Field order: {db column, label, max length (from the DDL), required?}
+private static final String[][] ACCOUNT_FIELDS = {
+    {"firstName",  "First Name",  "40", "true"},
+    {"lastName",   "Last Name",   "40", "true"},
+    {"email",      "Email",       "50", "true"},
+    {"phonenum",   "Phone",       "20", "false"},
+    {"address",    "Address",     "50", "true"},
+    {"city",       "City",        "40", "true"},
+    {"state",      "Province/State", "20", "true"},
+    {"postalCode", "Postal Code", "20", "true"},
+    {"country",    "Country",     "40", "true"}
+};
+
+private static final java.util.regex.Pattern EMAIL_PATTERN =
+    java.util.regex.Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+private static final java.util.regex.Pattern PHONE_PATTERN =
+    java.util.regex.Pattern.compile("^[0-9+()\\-. ]{7,20}$");
+private static final java.util.regex.Pattern USERID_PATTERN =
+    java.util.regex.Pattern.compile("^[A-Za-z0-9_]{3,20}$");
+
+private String trimOrEmpty(String s)
+{
+    return s == null ? "" : s.trim();
+}
+
+// Checks the profile fields and returns a list of error messages (empty = valid).
+private java.util.List<String> validateProfile(java.util.Map<String, String> values)
+{
+    java.util.List<String> errors = new java.util.ArrayList<>();
+    for (String[] f : ACCOUNT_FIELDS)
+    {
+        String v = values.get(f[0]);
+        int max = Integer.parseInt(f[2]);
+        if (Boolean.parseBoolean(f[3]) && v.isEmpty())
+            errors.add(f[1] + " is required.");
+        else if (v.length() > max)
+            errors.add(f[1] + " must be at most " + max + " characters.");
+    }
+    String email = values.get("email");
+    if (!email.isEmpty() && !EMAIL_PATTERN.matcher(email).matches())
+        errors.add("Email address is not valid.");
+    String phone = values.get("phonenum");
+    if (!phone.isEmpty() && !PHONE_PATTERN.matcher(phone).matches())
+        errors.add("Phone number may only contain digits, spaces and + ( ) - .");
+    return errors;
+}
+
+// Password rule shared by registration and password change.
+private String checkPassword(String pw, String confirm)
+{
+    if (pw.length() < 6 || pw.length() > 30)
+        return "Password must be 6 to 30 characters.";
+    if (!pw.matches(".*[A-Za-z].*") || !pw.matches(".*[0-9].*"))
+        return "Password must contain at least one letter and one number.";
+    if (!pw.equals(confirm))
+        return "Passwords do not match.";
+    return null;
+}
+%>

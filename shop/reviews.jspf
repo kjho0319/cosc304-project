@@ -1,0 +1,115 @@
+<%--
+  Lab 10: product reviews section. Included at the bottom of product.jsp.
+  Needs these from product.jsp: productId (int), productFound (boolean),
+  getConnection() from jdbc.jsp and escapeHtml() from escape.jspf.
+--%>
+<%
+if (productFound)
+{
+    String rvMessage = (String) session.getAttribute("reviewMessage");
+    session.removeAttribute("reviewMessage");
+    String rvUser = (String) session.getAttribute("authenticatedUser");
+
+    StringBuilder rvRows = new StringBuilder();
+    int rvCount = 0;
+    double rvSum = 0;
+    boolean rvAlreadyReviewed = false;
+    boolean rvHasPurchased = false;
+
+    try (Connection rvCon = getConnection())
+    {
+        try (PreparedStatement rvPs = rvCon.prepareStatement(
+                "SELECT r.reviewRating, r.reviewDate, r.reviewComment, c.firstName, c.lastName, c.userid "
+              + "FROM review r JOIN customer c ON r.customerId = c.customerId "
+              + "WHERE r.productId = ? ORDER BY r.reviewDate DESC"))
+        {
+            rvPs.setInt(1, productId);
+            try (ResultSet rvRs = rvPs.executeQuery())
+            {
+                while (rvRs.next())
+                {
+                    rvCount++;
+                    int rating = rvRs.getInt("reviewRating");
+                    rvSum += rating;
+                    if (rvUser != null && rvUser.equalsIgnoreCase(rvRs.getString("userid")))
+                        rvAlreadyReviewed = true;
+
+                    String last = rvRs.getString("lastName");
+                    String reviewer = rvRs.getString("firstName")
+                        + (last == null || last.isEmpty() ? "" : " " + last.charAt(0) + ".");
+                    Timestamp when = rvRs.getTimestamp("reviewDate");
+
+                    rvRows.append("<div style='border:1px solid #ccc; padding:6px; margin:6px 0'>")
+                          .append("<b>").append("&#9733;".repeat(rating)).append("&#9734;".repeat(5 - rating))
+                          .append("</b> by ").append(escapeHtml(reviewer))
+                          .append(when == null ? "" : " on " + new java.text.SimpleDateFormat("yyyy-MM-dd").format(when))
+                          .append("<br>").append(escapeHtml(rvRs.getString("reviewComment")))
+                          .append("</div>");
+                }
+            }
+        }
+
+        // Only customers who bought this product may review it
+        if (rvUser != null)
+        {
+            try (PreparedStatement rvPs = rvCon.prepareStatement(
+                    "SELECT COUNT(*) FROM orderproduct op "
+                  + "JOIN ordersummary os ON op.orderId = os.orderId "
+                  + "JOIN customer c ON os.customerId = c.customerId "
+                  + "WHERE c.userid = ? AND op.productId = ?"))
+            {
+                rvPs.setString(1, rvUser);
+                rvPs.setInt(2, productId);
+                try (ResultSet rvRs = rvPs.executeQuery())
+                {
+                    rvRs.next();
+                    rvHasPurchased = rvRs.getInt(1) > 0;
+                }
+            }
+        }
+    }
+    catch (SQLException rvEx)
+    {
+        application.log("Unable to load reviews", rvEx);
+        rvRows.append("<p>Unable to load reviews.</p>");
+    }
+%>
+<hr>
+<h3>Customer Reviews</h3>
+<% if (rvMessage != null) { %><p><b><%= escapeHtml(rvMessage) %></b></p><% } %>
+<p>
+<% if (rvCount == 0) { %>
+    No reviews yet.
+<% } else { %>
+    Average rating: <b><%= String.format("%.1f", rvSum / rvCount) %> / 5</b> (<%= rvCount %> review<%= rvCount == 1 ? "" : "s" %>)
+<% } %>
+</p>
+<%= rvRows.toString() %>
+
+<% if (rvUser == null) { %>
+    <p><a href="login.jsp">Log in</a> to write a review.</p>
+<% } else if (rvAlreadyReviewed) { %>
+    <p>You have already reviewed this product.</p>
+<% } else if (!rvHasPurchased) { %>
+    <p>Only customers who have purchased this product can review it.</p>
+<% } else { %>
+    <h4>Write a Review</h4>
+    <form method="post" action="addreview.jsp">
+        <input type="hidden" name="productId" value="<%= productId %>">
+        <p><label for="rating">Rating:</label>
+           <select id="rating" name="rating" required>
+               <option value="">Choose...</option>
+               <option value="5">5 - Excellent</option>
+               <option value="4">4 - Good</option>
+               <option value="3">3 - Average</option>
+               <option value="2">2 - Poor</option>
+               <option value="1">1 - Terrible</option>
+           </select></p>
+        <p><label for="comment">Comment (10-1000 characters):</label><br>
+           <textarea id="comment" name="comment" rows="4" cols="60" minlength="10" maxlength="1000" required></textarea></p>
+        <p><button type="submit">Submit Review</button></p>
+    </form>
+<% } %>
+<%
+}
+%>

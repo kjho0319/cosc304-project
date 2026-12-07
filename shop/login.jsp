@@ -18,6 +18,6 @@ if (loginMessage != null)
        <input id="password" name="password" type="password" maxlength="30" required></p>
     <p><button type="submit">Log In</button></p>
 </form>
-<p><a href="index.jsp">Main Page</a></p>
+<p>New customer? <a href="register.jsp">Create an account</a> | <a href="index.jsp">Main Page</a></p>
 </body>
 </html>
