@@ -6,7 +6,7 @@ This file records the AI tools and outside sources I used in my part of the proj
 
 ## AI assistance
 
-**Tool:** Claude (Anthropic), https://claude.ai
+**Tool:** Claude 
 **Used by:** Junho Kim
 **Date:** December 7, 2026
 
