@@ -157,6 +157,9 @@ if (productFound) {
 }
 %>
 
+<%-- Lab 10: customer reviews (Junho Kim) --%>
+<%@ include file="reviews.jspf" %>
+
 <hr>
 
 <p>

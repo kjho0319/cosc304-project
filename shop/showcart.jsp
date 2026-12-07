@@ -22,11 +22,19 @@ private String escapeHtml(Object value)
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <title>Your Shopping Cart</title>
 </head>
 <body>
+<%@ include file="header.jsp" %>
 
 <%
+// Message from updatecart.jsp (e.g. "Item removed")
+String cartMessage = (String) session.getAttribute("cartMessage");
+session.removeAttribute("cartMessage");
+if (cartMessage != null)
+    out.println("<p><b>" + escapeHtml(cartMessage) + "</b></p>");
+
 // Get the current list of products
 @SuppressWarnings({"unchecked"})
 HashMap<String, ArrayList<Object>> productList = (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
@@ -37,15 +45,15 @@ if (productList == null || productList.isEmpty())
 }
 else
 {
-	NumberFormat currFormat = NumberFormat.getCurrencyInstance();
+	NumberFormat currFormat = NumberFormat.getCurrencyInstance(java.util.Locale.CANADA);
 
 	out.println("<h1>Your Shopping Cart</h1>");
-	out.print("<table><tr><th>Product Id</th><th>Product Name</th><th>Quantity</th>");
-	out.println("<th>Price</th><th>Subtotal</th></tr>");
+	out.print("<table border=\"1\" cellpadding=\"4\"><tr><th>Product Id</th><th>Product Name</th><th>Quantity</th>");
+	out.println("<th>Price</th><th>Subtotal</th><th>Remove</th></tr>");
 
 	double total =0;
 	Iterator<Map.Entry<String, ArrayList<Object>>> iterator = productList.entrySet().iterator();
-	while (iterator.hasNext()) 
+	while (iterator.hasNext())
 	{	Map.Entry<String, ArrayList<Object>> entry = iterator.next();
 		ArrayList<Object> product = (ArrayList<Object>) entry.getValue();
 		if (product.size() < 4)
@@ -53,16 +61,12 @@ else
 			out.println("Expected product with four entries. Got: "+escapeHtml(product));
 			continue;
 		}
-		
-		out.print("<tr><td>"+escapeHtml(product.get(0))+"</td>");
-		out.print("<td>"+escapeHtml(product.get(1))+"</td>");
 
-		out.print("<td align=\"center\">"+escapeHtml(product.get(3))+"</td>");
 		Object price = product.get(2);
 		Object itemqty = product.get(3);
 		double pr = 0;
 		int qty = 0;
-		
+
 		try
 		{
 			pr = Double.parseDouble(price.toString());
@@ -78,20 +82,46 @@ else
 		catch (Exception e)
 		{
 			out.println("Invalid quantity for product: " + escapeHtml(product.get(0)) + " quantity: " + escapeHtml(itemqty));
-		}		
+		}
+
+		String safeId = escapeHtml(product.get(0));
+
+		out.print("<tr><td>"+safeId+"</td>");
+		out.print("<td>"+escapeHtml(product.get(1))+"</td>");
+
+		// Quantity update form (Lab 10). Setting the quantity to 0 removes the item.
+		out.print("<td align=\"center\">"
+			+ "<form method=\"post\" action=\"updatecart.jsp\" style=\"margin:0\">"
+			+ "<input type=\"hidden\" name=\"action\" value=\"update\">"
+			+ "<input type=\"hidden\" name=\"id\" value=\"" + safeId + "\">"
+			+ "<input type=\"number\" name=\"qty\" min=\"0\" max=\"99\" value=\"" + qty + "\" style=\"width:55px\" required> "
+			+ "<input type=\"submit\" value=\"Update\">"
+			+ "</form></td>");
 
 		out.print("<td align=\"right\">"+currFormat.format(pr)+"</td>");
-		out.print("<td align=\"right\">"+currFormat.format(pr*qty)+"</td></tr>");		
+		out.print("<td align=\"right\">"+currFormat.format(pr*qty)+"</td>");
+
+		// Remove button
+		out.print("<td align=\"center\">"
+			+ "<form method=\"post\" action=\"updatecart.jsp\" style=\"margin:0\">"
+			+ "<input type=\"hidden\" name=\"action\" value=\"remove\">"
+			+ "<input type=\"hidden\" name=\"id\" value=\"" + safeId + "\">"
+			+ "<input type=\"submit\" value=\"Remove\">"
+			+ "</form></td></tr>");
 		total = total +pr*qty;
 	}
 	out.println("<tr><td colspan=\"4\" align=\"right\"><b>Order Total</b></td>"
-			+"<td align=\"right\">"+currFormat.format(total)+"</td></tr>");
+			+"<td align=\"right\">"+currFormat.format(total)+"</td><td></td></tr>");
 	out.println("</table>");
+
+	out.println("<form method=\"post\" action=\"updatecart.jsp\" "
+			+ "onsubmit=\"return confirm('Remove all items from your cart?');\">"
+			+ "<input type=\"hidden\" name=\"action\" value=\"clear\">"
+			+ "<input type=\"submit\" value=\"Empty Cart\"></form>");
 
 	out.println("<h2><a href=\"checkout.jsp\">Check Out</a></h2>");
 }
 %>
 <h2><a href="listprod.jsp">Continue Shopping</a></h2>
 </body>
-</html> 
-
+</html>

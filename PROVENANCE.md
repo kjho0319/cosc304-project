@@ -1,0 +1,38 @@
+# Provenance: AI and External Sources
+
+COSC 304 Lab 10 (Development stream). Team: Junho Kim and Logan.
+
+This file records the AI tools and outside sources I used in my part of the project, as required by the Lab 10 instructions.
+
+## AI assistance
+
+**Tool:** Claude (Anthropic), https://claude.ai
+**Used by:** Junho Kim
+**Date:** December 7, 2026
+
+**How I used it:** I used Claude to generate the code for the features below, based on the Lab 10 feature checklist and our existing Lab 7 to 9 code. I chose the features, reviewed the code, and am responsible for testing and understanding all of it.
+
+| Checklist feature | Points | Files |
+|---|---|---|
+| Advanced product search, filtering, sorting | 3 | `shop/listprod.jsp` (modified) |
+| Cart quantity updates and removing items | 3 | `shop/showcart.jsp` (modified), `shop/updatecart.jsp` (new) |
+| User registration and account editing | 4 | `shop/register.jsp`, `shop/account.jsp`, `shop/accountfields.jspf` (new) |
+| Product reviews and validation | 4 | `shop/reviews.jspf`, `shop/addreview.jsp` (new), `shop/product.jsp` (1 include line added) |
+| View and update warehouse inventory | 5 | `shop/inventory.jsp` (new) |
+| Advanced reporting with charts | 4 | `shop/salescharts.jsp` (new) |
+
+Claude also made small navigation changes: it added links to `shop/index.jsp` and a "Create an account" link to `shop/login.jsp`.
+
+Files not listed above were written by our team without this AI assistance.
+
+## External libraries and sources
+
+| Source | URL | How I used it |
+|---|---|---|
+| Chart.js 4.4.1 (loaded from jsDelivr CDN) | https://www.chartjs.org | Draws the charts on `salescharts.jsp` |
+| COSC 304 course repository (starter code and schema) | https://github.com/rlawrenc/cosc_304 | Lab starter files and the `orders` database schema |
+
+## Verification
+
+- I checked that all new and changed JSP files compile as Java.
+- I will test each feature by hand on the running site (Docker on localhost and the cloud server) before submission.
