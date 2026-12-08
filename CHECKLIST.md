@@ -34,7 +34,7 @@ Points are the marks we are claiming. Rows marked **TODO** still need to be fill
 | Cart quantity updates and removing items | 3 | 3 | Junho Kim | `shop/showcart.jsp`, `shop/updatecart.jsp` |
 | User registration and account editing | 4 | 4 | Junho Kim | `shop/register.jsp`, `shop/account.jsp`, `shop/accountfields.jspf` |
 | View and update warehouse inventory | 5 | 5 | Junho Kim | `shop/inventory.jsp` |
-| Administrator product management (add/edit/delete) | 5 | 5 | Logan | **TODO** |
+| Administrator product management (add/edit/delete) | 5 | 5 | Logan | shop/productmanagement.jsp, shop/admin_auth.jsp, shop/index.jsp, shop/logout.jsp |
 | Advanced reporting with charts | 4 | 4 | Junho Kim | `shop/salescharts.jsp` |
 
 ## Hosting (10)
