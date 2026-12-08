@@ -36,3 +36,22 @@ Files not listed above were written by our team without this AI assistance.
 
 - I checked that all new and changed JSP files compile as Java.
 - I will test each feature by hand on the running site (Docker on localhost and the cloud server) before submission.
+
+
+
+Logan
+## AI used
+
+| Source | URL | How I used it |
+|---|---|---|
+|ChatGPT | [[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5) | created an executive summary based off my project with some light modifications |
+|ChatGPT | [[[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5)](https://chatgpt.com/c/6b184aa4-0a7c-83ea-a63b-c30856af1ad1) | generated all images used for the products |
+
+
+
+
+**Tool:** Claude 
+**Used by:** Logan Clancy
+**Date:** December 8, 2026
+**Reason** Generated 32 images to use as the product images in the store
+**Link** https://chatgpt.com/c/6b184aa4-0a7c-83ea-a63b-c30856af1ad1
