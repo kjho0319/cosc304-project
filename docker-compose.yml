@@ -5,7 +5,7 @@ services:
         container_name: cosc304-sqlserver
         environment:
             ACCEPT_EULA: 'Y'
-            MSSQL_SA_PASSWORD: '304#sa#pw' 
+            MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}"
             MSSQL_PID: "Developer"            
         ports:
           - "127.0.0.1:1433:1433"
@@ -67,12 +67,14 @@ services:
         depends_on:
             - cosc304-sqlserver
         container_name: cosc304-java
+        environment:
+            MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}"
         volumes:
             - ./shop:/usr/local/tomcat/webapps/shop
             - ./examples:/usr/local/tomcat/webapps/examples:ro
             - ./ddl:/opt/cosc304/ddl:ro
         ports:
-          - "127.0.0.1:80:8080"
+          - "80:8080"
         networks:
             - network304
 volumes: 

@@ -25,14 +25,10 @@ String productIdText = request.getParameter("id");
 int productId = -1;
 boolean validId = false;
 boolean productFound = false;
-boolean hasBinaryImage = false;
 
 String productName = "";
 String productDesc = "";
-String productImageURL = "";
 BigDecimal productPrice = null;
-
-byte[] productImage = null;
 
 // Validate product ID
 try {
@@ -50,8 +46,7 @@ if (!validId) {
     out.println("<p>Invalid product ID.</p>");
 } else {
 
-    String sql = "SELECT productName, productPrice, productDesc, " +
-                 "productImageURL, productImage " +
+    String sql = "SELECT productName, productPrice, productDesc " +
                  "FROM product WHERE productId = ?";
 
     try (
@@ -70,13 +65,6 @@ if (!validId) {
                 productName = rs.getString("productName");
                 productPrice = rs.getBigDecimal("productPrice");
                 productDesc = rs.getString("productDesc");
-                productImageURL = rs.getString("productImageURL");
-
-                productImage = rs.getBytes("productImage");
-
-                if (productImage != null && productImage.length > 0) {
-                    hasBinaryImage = true;
-                }
             }
         }
 
@@ -117,29 +105,13 @@ if (productFound) {
         <%= safeDesc %>
     </p>
 
-    <%-- Display image using productImageURL --%>
+    <%-- Display the climbing product image matching its product ID --%>
 
-    <% if (productImageURL != null && !productImageURL.trim().isEmpty()) { %>
-
-        <h3>Product Image (URL)</h3>
-
-        <img src="<%= escapeHtml(productImageURL) %>"
-             alt="<%= safeName %>"
-             style="max-width:300px; max-height:300px;">
-
-    <% } %>
-
-    <%-- Display image stored in the database --%>
-
-    <% if (hasBinaryImage) { %>
-
-        <h3>Product Image (Database)</h3>
-
-        <img src="displayImage.jsp?id=<%= productId %>"
-             alt="<%= safeName %>"
-             style="max-width:300px; max-height:300px;">
-
-    <% } %>
+    <div style="margin:20px 0;">
+        <img src="images/<%= productId %>.jpg"
+            alt="<%= safeName %>"
+            style="max-width:400px; max-height:400px; object-fit:contain;">
+    </div>
 
     <%-- Add to Cart --%>
 

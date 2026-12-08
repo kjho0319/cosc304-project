@@ -6,9 +6,9 @@
     private static final String url = "jdbc:sqlserver://cosc304_sqlserver:1433;databaseName=orders;encrypt=true;trustServerCertificate=true";
 
     private static final String urlForLoadData = "jdbc:sqlserver://cosc304_sqlserver:1433;encrypt=true;trustServerCertificate=true";
-
+	
     private static final String uid = "sa";
-    private static final String pw = "304#sa#pw";
+    private static final String pw = System.getenv("MSSQL_SA_PASSWORD");
 
     // Return a new connection for each call.
     public Connection getConnection() throws SQLException
