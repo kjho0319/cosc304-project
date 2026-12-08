@@ -46,3 +46,9 @@ Logan
 |---|---|---|
 |ChatGPT | [[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5) | created an executive summary based off my project with some light modifications |
 
+
+
+**Tool:** Claude 
+**Used by:** Logan Clancy
+**Date:** December 8, 2026
+**Reason** Generated 32 images to use as the product images in the store
