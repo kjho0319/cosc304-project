@@ -1,7 +1,9 @@
+
 <%
-// Remove only the authentication state; preserve the shopping cart session.
 session.removeAttribute("authenticatedUser");
 session.removeAttribute("loginMessage");
+session.removeAttribute("isAdmin");
+session.removeAttribute("productAdminMessage");
+
 response.sendRedirect("index.jsp");
-return;
 %>

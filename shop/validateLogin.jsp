@@ -41,6 +41,26 @@ if (username != null && !username.trim().isEmpty() &&
 if (validLogin)
 {
     session.setAttribute("authenticatedUser", username);
+
+    boolean isAdmin = false;
+
+    try (Connection con = getConnection();
+         PreparedStatement ps = con.prepareStatement(
+             "SELECT 1 FROM storeadmin WHERE userid = ?"))
+    {
+        ps.setString(1, username);
+
+        try (ResultSet rs = ps.executeQuery())
+        {
+            isAdmin = rs.next();
+        }
+    }
+    catch (SQLException ex)
+    {
+        log("Unable to check administrator status", ex);
+    }
+
+    session.setAttribute("isAdmin", isAdmin);
     session.removeAttribute("loginMessage");
     response.sendRedirect("index.jsp");
 }

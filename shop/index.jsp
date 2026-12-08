@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="jdbc.jsp" %>
 <%@ include file="escape.jspf" %>
 <%
 String userName = (String) session.getAttribute("authenticatedUser");
@@ -27,10 +28,37 @@ String userName = (String) session.getAttribute("authenticatedUser");
 <% } %>
 
 <h2 align="center"><a href="customer.jsp">Customer Information</a></h2>
+
+<%
+boolean isAdmin = false;
+
+if (userName != null) {
+    try (java.sql.Connection con = getConnection();
+         java.sql.PreparedStatement ps =
+             con.prepareStatement("SELECT 1 FROM storeadmin WHERE userid = ?")) {
+
+        ps.setString(1, userName);
+
+        try (java.sql.ResultSet rs = ps.executeQuery()) {
+            isAdmin = rs.next();
+        }
+
+    } catch (java.sql.SQLException ex) {
+        application.log("Unable to check administrator status", ex);
+    }
+}
+
+if (isAdmin) {
+%>
+
+<h2 align="center"><a href="productmanagement.jsp">Product Management</a></h2>
 <h2 align="center"><a href="admin.jsp">Administrator Report</a></h2>
 <h2 align="center"><a href="salescharts.jsp">Sales Charts</a></h2>
 <h2 align="center"><a href="inventory.jsp">Warehouse Inventory</a></h2>
 
+<%
+}
+%>
 <h3 align="center">Shipment Tests</h3>
 <p align="center"><a href="ship.jsp?orderId=1">Process order 1</a> |
     <a href="ship.jsp?orderId=3">Process order 3</a></p>
