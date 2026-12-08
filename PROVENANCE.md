@@ -36,3 +36,13 @@ Files not listed above were written by our team without this AI assistance.
 
 - I checked that all new and changed JSP files compile as Java.
 - I will test each feature by hand on the running site (Docker on localhost and the cloud server) before submission.
+
+
+
+Logan
+## External libraries and sources
+
+| Source | URL | How I used it |
+|---|---|---|
+| Google | [https://www.chartjs.org](https://asana.com/resources/executive-summary-examples) | learn how an executive summary should be wrriten |
+
