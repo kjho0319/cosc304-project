@@ -45,6 +45,8 @@ Logan
 | Source | URL | How I used it |
 |---|---|---|
 |ChatGPT | [[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5) | created an executive summary based off my project with some light modifications |
+|ChatGPT | [[[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5)](https://chatgpt.com/c/6b184aa4-0a7c-83ea-a63b-c30856af1ad1) | generated all images used for the products |
+
 
 
 
