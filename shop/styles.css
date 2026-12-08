@@ -1,0 +1,128 @@
+/* Summit Supply — climbing-shop visual theme */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+    --ink: #17231f;
+    --muted: #66736d;
+    --paper: #f4f2eb;
+    --surface: #fffefa;
+    --forest: #183d32;
+    --forest-deep: #102a23;
+    --moss: #8da58b;
+    --lime: #d4e36b;
+    --orange: #e47745;
+    --line: #dce1d8;
+    --shadow: 0 14px 36px rgba(23, 35, 31, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 90% 0%, rgba(212,227,107,.16), transparent 28rem),
+        var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.6;
+}
+a { color: var(--forest); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--orange); }
+header.site-header {
+    position: relative;
+    overflow: hidden;
+    padding: 26px clamp(20px, 5vw, 76px) 22px;
+    color: white;
+    background: var(--forest-deep);
+    border-bottom: 5px solid var(--lime);
+}
+header.site-header:after {
+    content: "";
+    position: absolute;
+    width: 310px; height: 310px;
+    right: 4%; top: -210px;
+    border: 2px solid rgba(212,227,107,.25);
+    border-radius: 42% 58% 60% 40%;
+    transform: rotate(28deg);
+    box-shadow: 0 0 0 22px rgba(212,227,107,.04), 0 0 0 46px rgba(212,227,107,.04);
+    pointer-events: none;
+}
+.brand-row { display:flex; align-items:center; justify-content:space-between; gap:24px; max-width:1200px; margin:auto; position:relative; z-index:1; }
+.brand-lockup { display:flex; align-items:center; gap:14px; color:white; text-decoration:none; }
+.brand-mark {
+    width:48px; height:48px; display:grid; place-items:center;
+    color:var(--forest-deep); background:var(--lime); border-radius:14px 14px 14px 4px;
+    font-family:Oswald,sans-serif; font-size:27px; font-weight:700;
+}
+.brand-name { display:block; font:700 25px/1 Oswald,sans-serif; letter-spacing:1.1px; text-transform:uppercase; }
+.brand-tagline { display:block; margin-top:6px; color:#c4d0c8; font-size:11px; letter-spacing:2px; text-transform:uppercase; }
+.site-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 20px; }
+.site-nav a { color:#f7f8f1; text-decoration:none; font-size:13px; font-weight:700; }
+.site-nav a:hover { color:var(--lime); }
+.site-nav .nav-cta { padding:9px 15px; color:var(--forest-deep); background:var(--lime); border-radius:999px; }
+main, body > h1, body > h2, body > h3, body > p, body > form, body > table, body > section {
+    max-width:1200px; margin-left:auto; margin-right:auto;
+}
+body > h1, body > h2, body > h3, body > p, body > form, body > table { padding-left:24px; padding-right:24px; }
+h1, h2, h3 { color:var(--forest-deep); line-height:1.15; }
+h1 { font:700 clamp(30px,4vw,48px)/1.08 Oswald,sans-serif; letter-spacing:.3px; }
+h2 { font:600 clamp(23px,3vw,32px)/1.2 Oswald,sans-serif; }
+h3 { font:600 21px/1.25 Oswald,sans-serif; }
+hr { max-width:1200px; border:0; border-top:1px solid var(--line); margin:28px auto; }
+form {
+    padding:22px 24px; margin-top:18px; margin-bottom:28px;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+}
+label { display:inline-block; margin:5px 8px 5px 0; color:var(--forest-deep); font-weight:700; }
+input, select, textarea {
+    max-width:100%; padding:11px 13px; border:1px solid #cbd4ca; border-radius:9px;
+    background:#fff; color:var(--ink); font:inherit;
+}
+input:focus, select:focus, textarea:focus { outline:3px solid rgba(212,227,107,.55); border-color:var(--forest); }
+button, input[type=submit], .button {
+    display:inline-block; padding:11px 18px; border:0; border-radius:999px;
+    background:var(--forest); color:white; font:700 14px "DM Sans",sans-serif;
+    cursor:pointer; text-decoration:none;
+}
+button:hover, input[type=submit]:hover, .button:hover { background:var(--orange); color:white; }
+table {
+    width:calc(100% - 48px); margin:22px auto 36px; border-collapse:collapse;
+    overflow:hidden; background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow);
+}
+th { padding:13px 14px; background:var(--forest); color:white; text-align:left; font-size:13px; letter-spacing:.3px; }
+td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tr:nth-child(even) td { background:#f7f8f2; }
+tr:last-child td { border-bottom:0; }
+img { max-width:100%; height:auto; border-radius:12px; }
+p { color:#43514a; }
+body > p, body > h1, body > h2, body > h3 { margin-top:22px; margin-bottom:14px; }
+.site-footer { max-width:none; margin-top:60px; padding:22px; text-align:center; background:var(--forest-deep); color:#c4d0c8; font-size:12px; }
+.hero {
+    max-width:1200px; margin:36px auto 24px; padding:clamp(28px,5vw,62px);
+    color:white; border-radius:26px; overflow:hidden; position:relative;
+    background:linear-gradient(112deg, rgba(16,42,35,.97), rgba(24,61,50,.84)),
+      radial-gradient(circle at 85% 20%, #8da58b, #183d32);
+    box-shadow:var(--shadow);
+}
+.hero:after {
+    content:""; position:absolute; width:330px; height:330px; right:7%; top:-110px;
+    border:2px solid rgba(212,227,107,.35); border-radius:48% 52% 38% 62%; transform:rotate(35deg);
+    box-shadow:0 0 0 20px rgba(212,227,107,.05),0 0 0 44px rgba(212,227,107,.05);
+}
+.hero > * { position:relative; z-index:1; }
+.hero .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.hero h1 { max-width:700px; margin:12px 0; color:white; font-size:clamp(42px,7vw,76px); text-transform:uppercase; }
+.hero p { max-width:570px; color:#e0e9e1; font-size:16px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+.hero-actions a { padding:12px 19px; border-radius:999px; background:var(--lime); color:var(--forest-deep); text-decoration:none; font-weight:700; }
+.hero-actions a.secondary { border:1px solid rgba(255,255,255,.5); background:transparent; color:white; }
+.home-links { max-width:1200px; margin:24px auto; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.home-card { padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); text-decoration:none; }
+.home-card strong { display:block; color:var(--forest-deep); font:600 21px Oswald,sans-serif; }
+.home-card span { color:var(--muted); font-size:13px; font-weight:500; }
+@media(max-width:700px) {
+    .brand-row { align-items:flex-start; flex-direction:column; }
+    .site-nav { justify-content:flex-start; gap:12px 16px; }
+    .hero { margin:20px 14px; border-radius:18px; }
+    table { display:block; overflow-x:auto; }
+}
