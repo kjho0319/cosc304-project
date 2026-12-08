@@ -46,7 +46,7 @@ Logan
 |---|---|---|
 |ChatGPT | [[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5) | created an executive summary based off my project with some light modifications |
 |ChatGPT | [[[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5)](https://chatgpt.com/c/6b184aa4-0a7c-83ea-a63b-c30856af1ad1) | generated all images used for the products |
-|ChatGPT | https://chatgpt.com/c/6b18891f-ee04-83e9-afd9-53565ac78138| Administrator product management (add/edit/delete) |
+|ChatGPT | https://chatgpt.com/c/6b18891f-ee04-83e9-afd9-53565ac78138| generated code for Administrator product management (add/edit/delete) feature that i reviewed and edited to confirm corectness|
 
 
 
