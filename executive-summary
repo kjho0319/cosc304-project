@@ -1,0 +1,9 @@
+# Executive Summary
+
+We have developed and deployed a database-driven online rock climbing tool store simmular to any online store. Customers are allowed to browse products, see their orders, and login. While administrators are permitted to see reports, sales charts, and edit warehouse information.
+
+The system was developed using Java, JSP, and SQL Server, with a relational database responsible for storing and managing product and transaction-related information. SQL queries and database connectivity were implemented to retrieve and display product information dynamically. Prepared statements were used for database operations to improve security and reliability.
+
+The application was containerized using Docker and deployed to a cloud-based web server, demonstrating the ability to move beyond local development and make the application accessible through a remote environment. Docker Compose was used to coordinate the application and database services.
+
+Overall, the project demonstrates the practical application of database design, SQL, server-side web development, application integration, and cloud deployment. It provides a functional foundation for an online retail system while reinforcing the importance of connecting frontend interfaces, backend processing, and persistent database storage into a cohesive application.
