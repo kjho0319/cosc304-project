@@ -10,16 +10,15 @@ http://13.185.11.37/shop/
 
 ## Login credentials
 
-Any customer account can open every page, including the administrator pages (sales report, sales charts, warehouse inventory).
+Administrator pages (Administrator Report, Product Management, Warehouse Inventory) need an administrator account. Customer pages work with any customer account.
 
 | Role | User id | Password |
 |---|---|---|
-| Customer / administrator | `arnold` | `304Arnold!` |
+| Administrator | <!-- TODO: Logan's admin user id --> | <!-- TODO: password --> |
+| Customer | `arnold` | `304Arnold!` |
 | Customer | `bobby` | `304Bobby!` |
 
 You can also create a new account on the **Create an Account** page (`register.jsp`).
-
-<!-- TODO: confirm these accounts work on the cloud server, and update this table if Logan's admin product management uses a separate admin account. -->
 
 ## Running the project locally
 
@@ -43,7 +42,7 @@ No code changes are needed to run the project.
 
 ## Features
 
-The full list of completed features, the points we are claiming, and the files for each one are in [CHECKLIST.md](CHECKLIST.md).
+The full list of completed features, the points we are claiming, and the files for each one are in [CHECKLIST.md](CHECKLIST.md). The filled-in course checklist is [docs/feature-checklist.pdf](docs/feature-checklist.pdf).
 
 | Feature | Where to find it |
 |---|---|
@@ -57,7 +56,7 @@ The full list of completed features, the points we are claiming, and the files f
 | Sales charts | **Sales Charts** (`salescharts.jsp`) |
 | Warehouse inventory | **Warehouse Inventory** (`inventory.jsp`) |
 | Shipping with inventory updates | **Shipment Tests** on the main page (`ship.jsp`) |
-| Administrator product management | <!-- TODO: Logan --> |
+| Administrator product management (add/edit/delete) | **Product Management** (`productmanagement.jsp`) |
 
 ## Feature walkthrough
 
