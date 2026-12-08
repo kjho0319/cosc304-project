@@ -11,7 +11,7 @@ Points are the marks we are claiming. Rows marked **TODO** still need to be fill
 |---|---|---|---|---|
 | Executive summary (up to 1 page) | 2 | 2 | Logan | Executive-summary |
 | Completed feature checklist | 2 | 2 | Junho Kim | `CHECKLIST.md` (this file) |
-| List of Web and AI sources used | 2 | 2 | Junho Kim | `PROVENANCE.md` (**TODO:** Logan to add any sources they used) |
+| List of Web and AI sources used | 2 | 2 | Junho Kim | `PROVENANCE.md` |
 | Walkthrough with screenshots (up to 15 pages) | 4 | 4 | Logan | **TODO** |
 
 ## Foundational functionality (15)
