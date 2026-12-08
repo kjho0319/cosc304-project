@@ -16,14 +16,14 @@ Points are the marks we are claiming. Rows marked **TODO** still need to be fill
 
 ## Foundational functionality (15)
 
-| Feature | Possible | Claimed | Files |
+| Feature | Possible | Claimed | Done by | Files |
 |---|---|---|---|
-| Product listing, search, and product details | 3 | 3 | `shop/listprod.jsp`, `shop/product.jsp` |
-| Shopping cart, checkout, and ordering | 4 | 4 | `shop/addcart.jsp`, `shop/showcart.jsp`, `shop/checkout.jsp`, `shop/order.jsp` |
-| User login/logout and customer order history | 2 | 2 | `shop/login.jsp`, `shop/validateLogin.jsp`, `shop/logout.jsp`, `shop/auth.jsp`, `shop/customer.jsp`, `shop/listorder.jsp` |
-| Product page with images | 2 | 2 | `shop/product.jsp`, `shop/displayImage.jsp`, `shop/img/` |
-| Administrator sales reporting | 2 | 2 | `shop/admin.jsp` |
-| Transactional shipping and inventory updates | 2 | 2 | `shop/ship.jsp` |
+| Product listing, search, and product details | 3 | 3 | Logan | `shop/listprod.jsp`, `shop/product.jsp` |
+| Shopping cart, checkout, and ordering | 4 | 4 | Logan |`shop/addcart.jsp`, `shop/showcart.jsp`, `shop/checkout.jsp`, `shop/order.jsp` |
+| User login/logout and customer order history | 2 | 2 | Logan |`shop/login.jsp`, `shop/validateLogin.jsp`, `shop/logout.jsp`, `shop/auth.jsp`, `shop/customer.jsp`, `shop/listorder.jsp` |
+| Product page with images | 2 | 2 | Logan | `shop/product.jsp`, `shop/displayImage.jsp`, `shop/img/` |
+| Administrator sales reporting | 2 | 2 | Logan | `shop/admin.jsp` |
+| Transactional shipping and inventory updates | 2 | 2 | Logan | `shop/ship.jsp` |
 
 ## Additional development features
 
