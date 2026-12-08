@@ -40,9 +40,9 @@ Files not listed above were written by our team without this AI assistance.
 
 
 Logan
-## External libraries and sources
+## AI used
 
 | Source | URL | How I used it |
 |---|---|---|
-| Google | [https://www.chartjs.org](https://asana.com/resources/executive-summary-examples) | learn how an executive summary should be wrriten |
+|ChatGPT | [[https://www.chartjs.org](https://asana.com/resources/executive-summary-examples)](https://chatgpt.com/c/6b184523-5098-83e8-891e-0ab37ed346c5) | created an executive summary based off my project with some light modifications |
 
