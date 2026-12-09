@@ -3,6 +3,7 @@
 COSC 304 Lab 10, Development stream. An online grocery store built with Java/JSP on Tomcat and Microsoft SQL Server.
 
 **Team:** Junho and Logan
+**Email:** kimjunho203@gmail.com, logan.s.clancy@gmail.com
 
 **Feature checklist:** [feature-checklist.pdf](feature-checklist.pdf) (the completed checklist with the points we are claiming)
 
