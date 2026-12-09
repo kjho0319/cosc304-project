@@ -4,6 +4,8 @@ COSC 304 Lab 10, Development stream. An online grocery store built with Java/JSP
 
 **Team:** Junho Kim and Logan
 
+**Feature checklist:** [feature-checklist.pdf](feature-checklist.pdf) (the completed checklist with the points we are claiming)
+
 ## Live website
 
 http://13.185.11.37/shop/
@@ -46,7 +48,7 @@ No code changes are needed to run the project.
 
 ## Features
 
-The completed feature checklist, with the points we are claiming and the files for each feature, is [docs/feature-checklist.pdf](docs/feature-checklist.pdf).
+The completed feature checklist, with the points we are claiming and the files for each feature, is [feature-checklist.pdf](feature-checklist.pdf).
 
 | Feature | Where to find it |
 |---|---|
