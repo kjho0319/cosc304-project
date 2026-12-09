@@ -66,7 +66,7 @@ The completed feature checklist, with the points we are claiming and the files f
 
 ## Feature walkthrough
 
-<!-- TODO: Logan's walkthrough with screenshots. Link the PDF here, e.g. [Walkthrough](docs/walkthrough.pdf). -->
+A walkthrough of every feature, with screenshots, is in [Walkthrough.pdf](Walkthrough.pdf).
 
 ## Sources and AI use
 
