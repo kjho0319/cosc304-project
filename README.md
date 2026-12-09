@@ -24,12 +24,17 @@ You can also create a new account on the **Create an Account** page (`register.j
 You need Docker Desktop.
 
 1. Unzip the project and open a terminal in the project folder (the one that contains `docker-compose.yml`).
-2. Start the database and web server:
+2. Create the `.env` file that holds the database password, from the included template:
+   ```
+   cp .env.example .env
+   ```
+   (On Windows Command Prompt: `copy .env.example .env`.)
+3. Start the database and web server:
    ```
    docker compose up -d --build
    ```
    The first start takes a few minutes while SQL Server starts and the database is created.
-3. Open http://localhost/shop/ in a browser.
+4. Open http://localhost/shop/ in a browser.
 
 ### Database setup and sample data
 
