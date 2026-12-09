@@ -10,12 +10,11 @@ http://13.185.11.37/shop/
 
 ## Login credentials
 
-Administrator pages (Administrator Report, Product Management, Warehouse Inventory) need an administrator account. Customer pages work with any customer account.
+Administrator pages (Administrator Report, Product Management, Warehouse Inventory, Sales Charts) need an administrator account. Customer pages work with any customer account.
 
 | Role | User id | Password |
 |---|---|---|
-| Administrator | <!-- TODO: Logan's admin user id --> | <!-- TODO: password --> |
-| Customer | `arnold` | `304Arnold!` |
+| Administrator (and customer) | `arnold` | `304Arnold!` |
 | Customer | `bobby` | `304Bobby!` |
 
 You can also create a new account on the **Create an Account** page (`register.jsp`).
