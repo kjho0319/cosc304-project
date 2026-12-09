@@ -41,7 +41,7 @@ No code changes are needed to run the project.
 
 ## Features
 
-The full list of completed features, the points we are claiming, and the files for each one are in [CHECKLIST.md](CHECKLIST.md). The filled-in course checklist is [docs/feature-checklist.pdf](docs/feature-checklist.pdf).
+The completed feature checklist, with the points we are claiming and the files for each feature, is [docs/feature-checklist.pdf](docs/feature-checklist.pdf).
 
 | Feature | Where to find it |
 |---|---|
